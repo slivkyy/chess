@@ -80,10 +80,8 @@
   <h1>Шахматы: {standardConfig.name} (Онлайн) <RulesButton bind:open={rulesOpen} /></h1>
   <p class="status">{statusMessage}</p>
   <div class="captures"><span>Белые съели: <b>{captured.white}</b></span><span>Чёрные съели: <b>{captured.black}</b></span></div>
-  <div class="game-row">
-    <div class="board-wrap">
-      <SharedBoard {board} {myRole} {selectedSquare} onCellClick={handleCellClick} />
-    </div>
+  <div class="board-wrap">
+    <SharedBoard {board} {myRole} {selectedSquare} onCellClick={handleCellClick} />
     <RulesPanel rules={standardConfig.rules} bind:open={rulesOpen} />
   </div>
 </main>
@@ -92,6 +90,5 @@
   main { text-align: center; font-family: sans-serif; }
   .status { font-weight: bold; color: red; margin: 10px 0; }
   .captures { display: flex; justify-content: center; gap: 24px; margin: 12px 0; }
-  .game-row { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; justify-content: center; text-align: left; }
-  .board-wrap { flex: 0 0 auto; }
+  .board-wrap { position: relative; display: flow-root; width: fit-content; margin: 0 auto; }
 </style>

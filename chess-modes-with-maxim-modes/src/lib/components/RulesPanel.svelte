@@ -1,11 +1,7 @@
 <script>
-	import { slide } from 'svelte/transition';
-
 	/** rules — строка или массив строк (абзацев) из $lib/modes/*.js */
 	let { rules, open = $bindable(false), title = 'Правила' } = $props();
 
-	const reduce =
-		typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 	const paragraphs = $derived(Array.isArray(rules) ? rules : [rules]);
 </script>
 
@@ -14,7 +10,6 @@
 		id="rules-panel"
 		class="rules-panel"
 		aria-label={title}
-		transition:slide={{ axis: 'x', duration: reduce ? 0 : 220 }}
 	>
 		<header>
 			<h2>{title}</h2>
@@ -29,10 +24,16 @@
 {/if}
 
 <style>
+	/* Панель «висит» справа от доски и не влияет на раскладку: доска не двигается.
+	   Родитель (.board-wrap) должен иметь position: relative. */
 	.rules-panel {
+		position: absolute;
+		top: 20px; /* верхний отступ доски (margin: 20px auto в SharedBoard) */
+		left: 100%;
+		margin-left: 24px;
+		width: 300px;
+		text-align: left;
 		box-sizing: border-box;
-		flex: 1 1 260px;
-		max-width: 360px;
 		padding: 14px 16px;
 		background: rgba(255, 255, 255, 0.85);
 		border: 1px solid rgba(0, 0, 0, 0.15);
@@ -40,6 +41,14 @@
 		color: #222;
 		font: 14px/1.5 system-ui, sans-serif;
 		overflow: hidden;
+	}
+	/* Узкий экран: места справа нет — панель уходит под доску */
+	@media (max-width: 1060px) {
+		.rules-panel {
+			position: static;
+			margin: 0 auto 16px;
+			width: min(92vw, 400px);
+		}
 	}
 	header {
 		display: flex;

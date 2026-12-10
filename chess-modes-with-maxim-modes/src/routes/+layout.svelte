@@ -26,5 +26,10 @@
 	:global(body) {
 		background: var(--page-bg, #ffffff);
 		background-attachment: fixed;
+		color: var(--page-text, CanvasText);
+	}
+	/* красный статус на тёмном фоне недостаточно контрастен */
+	:global(html[data-theme='dark'] .status) {
+		color: #ff8a80;
 	}
 </style>

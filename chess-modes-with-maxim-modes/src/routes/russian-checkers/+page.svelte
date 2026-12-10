@@ -70,10 +70,8 @@
 <main class="container">
   <h1>Русские шашки (Онлайн) <RulesButton bind:open={rulesOpen} /></h1>
   <p class="status">{statusMessage}</p>
-  <div class="game-row">
-    <div class="board-wrap">
-      <SharedBoard {board} {myRole} {selectedSquare} onCellClick={handleCellClick} />
-    </div>
+  <div class="board-wrap">
+    <SharedBoard {board} {myRole} {selectedSquare} onCellClick={handleCellClick} />
     <RulesPanel rules={russianCheckersConfig.rules} bind:open={rulesOpen} />
   </div>
 </main>
@@ -81,6 +79,5 @@
 <style>
   main { text-align: center; font-family: sans-serif; }
   .status { font-weight: bold; color: red; margin: 10px 0; }
-  .game-row { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; justify-content: center; text-align: left; }
-  .board-wrap { flex: 0 0 auto; }
+  .board-wrap { position: relative; display: flow-root; width: fit-content; margin: 0 auto; }
 </style>

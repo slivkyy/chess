@@ -11,6 +11,13 @@ export const themes = [
 		bg: '#eceef0 repeating-linear-gradient(45deg, rgba(0,0,0,0.035) 0 2px, transparent 2px 7px)',
 		swatch: '#e2e5e8'
 	},
+	{
+		id: 'dark',
+		label: 'Тёмно-серый с текстурой',
+		bg: '#383b40 repeating-linear-gradient(45deg, rgba(255,255,255,0.045) 0 2px, transparent 2px 7px)',
+		swatch: '#383b40',
+		text: '#ececec' // светлый текст на тёмном фоне
+	},
 	{ id: 'mint', label: 'Приглушённый мятный', bg: '#dcebe3', swatch: '#dcebe3' },
 	{
 		id: 'peach',
@@ -39,6 +46,8 @@ if (browser) {
 		const t = themes.find((x) => x.id === id) ?? themes[0];
 		const root = document.documentElement;
 		root.style.setProperty('--page-bg', t.bg);
+		if (t.text) root.style.setProperty('--page-text', t.text);
+		else root.style.removeProperty('--page-text');
 		root.dataset.theme = t.id;
 		try {
 			sessionStorage.setItem(KEY, t.id);
