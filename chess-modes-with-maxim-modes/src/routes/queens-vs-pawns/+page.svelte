@@ -2,8 +2,13 @@
   import { onMount } from 'svelte';
   import { io } from 'socket.io-client';
   import SharedBoard from '$lib/components/SharedBoard.svelte';
+  import RulesButton from '$lib/components/RulesButton.svelte';
+  import RulesPanel from '$lib/components/RulesPanel.svelte';
+  import { showToast } from '$lib/stores/notifications.js';
+  import { queensVsPawnsConfig } from '$lib/modes/queensVsPawns.js';
 
   let socket;
+  let rulesOpen = $state(false);
   let board = $state(Array(8).fill(null).map(() => Array(8).fill(null)));
   let myRole = $state(null);
   let currentTurn = $state('white');
@@ -40,7 +45,7 @@
       }
     });
 
-    socket.on('errorMsg', (msg) => alert(msg));
+    socket.on('errorMsg', (msg) => showToast(msg, 'error'));
     return () => socket.disconnect();
   });
 
@@ -65,14 +70,19 @@
 </script>
 
 <main class="container">
-  <h1>2 Королевы против 40 Пешек (Онлайн)</h1>
-  <p class="rules">Белые — две ферзя. Чёрные — 40 пешек. Цель: съесть все фигуры соперника или провести пешку.</p>
+  <h1>2 Королевы против 40 Пешек (Онлайн) <RulesButton bind:open={rulesOpen} /></h1>
   <p class="status">{statusMessage}</p>
-  <SharedBoard {board} {myRole} {selectedSquare} onCellClick={handleCellClick} />
+  <div class="game-row">
+    <div class="board-wrap">
+      <SharedBoard {board} {myRole} {selectedSquare} onCellClick={handleCellClick} />
+    </div>
+    <RulesPanel rules={queensVsPawnsConfig.rules} bind:open={rulesOpen} />
+  </div>
 </main>
 
 <style>
   main { text-align: center; font-family: sans-serif; }
   .status { font-weight: bold; color: red; margin: 10px 0; }
-  .rules { color: #555; font-size: 14px; }
+  .game-row { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; justify-content: center; text-align: left; }
+  .board-wrap { flex: 0 0 auto; }
 </style>

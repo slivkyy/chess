@@ -2,9 +2,13 @@
   import { onMount } from 'svelte';
   import { io } from 'socket.io-client';
   import SharedBoard from '$lib/components/SharedBoard.svelte';
+  import RulesButton from '$lib/components/RulesButton.svelte';
+  import RulesPanel from '$lib/components/RulesPanel.svelte';
+  import { showToast } from '$lib/stores/notifications.js';
   import { kingOfTheHillConfig } from '$lib/modes/kingOfTheHill.js';
 
   let socket;
+  let rulesOpen = $state(false);
   let board = $state(Array(8).fill(null).map(() => Array(8).fill(null)));
   let myRole = $state(null);
   let currentTurn = $state('white');
@@ -46,7 +50,7 @@
       }
     });
 
-    socket.on('hillErrorMsg', (msg) => alert(msg));
+    socket.on('hillErrorMsg', (msg) => showToast(msg, 'error'));
     return () => socket.disconnect();
   });
 
@@ -71,22 +75,27 @@
 </script>
 
 <main class="container">
-  <h1>Шахматы: Царь горы (Онлайн)</h1>
-  <p class="rules">Правила: Доведите своего короля до полей <b>d4, d5, e4 или e5</b> либо поставьте мат!</p>
+  <h1>Шахматы: Царь горы (Онлайн) <RulesButton bind:open={rulesOpen} /></h1>
   <p class="status">{statusMessage}</p>
   <div class="captures"><span>Белые съели: <b>{captured.white}</b></span><span>Чёрные съели: <b>{captured.black}</b></span></div>
-  <SharedBoard 
-    {board} 
-    {myRole} 
-    {selectedSquare} 
-    centerSquares={kingOfTheHillConfig.centerSquares}
-    onCellClick={handleCellClick} 
-  />
+  <div class="game-row">
+    <div class="board-wrap">
+      <SharedBoard 
+          {board} 
+          {myRole} 
+          {selectedSquare} 
+          centerSquares={kingOfTheHillConfig.centerSquares}
+          onCellClick={handleCellClick} 
+        />
+    </div>
+    <RulesPanel rules={kingOfTheHillConfig.rules} bind:open={rulesOpen} />
+  </div>
 </main>
 
 <style>
   main { text-align: center; font-family: sans-serif; }
   .status { font-weight: bold; color: red; margin: 10px 0; }
   .captures { display: flex; justify-content: center; gap: 24px; margin: 12px 0; }
-  .rules { color: #555; font-size: 14px; }
+  .game-row { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; justify-content: center; text-align: left; }
+  .board-wrap { flex: 0 0 auto; }
 </style>
